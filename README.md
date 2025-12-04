@@ -34,3 +34,42 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+---
+
+## Project Setup (Mukhuze Capital)
+
+### 1) Environment
+
+Copy `.env.example` to `.env` and fill in values.
+
+```
+DATABASE_URL="file:./dev.db"  # default SQLite
+RESEND_API_KEY=""             # optional for emails
+QUOTE_INBOX="info@example.com" # where quote emails are sent
+```
+
+If you prefer PostgreSQL, set `DATABASE_URL` to your connection string and change the `provider` in `prisma/schema.prisma` to `postgresql`.
+
+### 2) Install & Generate
+
+```
+npm install
+npm run db:push   # creates the database schema
+```
+
+### 3) Run
+
+```
+npm run dev
+```
+
+Open http://localhost:3000
+
+- Home: hero + services
+- Quote form: http://localhost:3000/quote
+- Admin quotes: http://localhost:3000/admin/quotes
+
+### Email (Resend)
+
+Emails are sent via Resend if `RESEND_API_KEY` is set. The sender uses `onboarding@resend.dev` by default for testing. Configure a verified domain in Resend for production.
